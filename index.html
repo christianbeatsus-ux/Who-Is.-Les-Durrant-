@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who Is Les? — Memory Chain Project</title>
+<meta name="description" content="The official living biography and Memory Chain Project of Les Durrant.">
+<style>
+:root{
+  --bg:#07111f;--panel:#0f1b2d;--panel2:#15243a;--line:#29405d;
+  --text:#f7fbff;--muted:#b8c8da;--accent:#4cc9f0;--accent2:#9b5de5;
+  --ok:#38d39f;--warn:#ffb703;--danger:#ff6b6b;--shadow:0 22px 70px rgba(0,0,0,.35)
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#06101d,#0a1626 45%,#0b1320);color:var(--text)}
+a{color:inherit}button,input,textarea,select{font:inherit}
+.hero{min-height:82vh;display:grid;place-items:center;padding:60px 20px;background:
+ radial-gradient(circle at 20% 20%,rgba(76,201,240,.2),transparent 32%),
+ radial-gradient(circle at 80% 30%,rgba(155,93,229,.2),transparent 30%),
+ linear-gradient(135deg,#07111f,#101b31)}
+.hero-inner{max-width:1100px;width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+.hero h1{font-size:clamp(3rem,8vw,6.2rem);line-height:.95;margin:0 0 16px}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.hero p{font-size:1.2rem;line-height:1.7;color:var(--muted);max-width:720px}
+.hero-card{background:rgba(15,27,45,.9);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--shadow)}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.badge{background:#13253c;border:1px solid #31506f;padding:8px 12px;border-radius:999px;color:#d9ecff;font-size:.92rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:var(--accent);color:#062433}.secondary{background:#213650;color:var(--text)}.success{background:var(--ok);color:#06271d}.danger{background:var(--danger);color:#351010}
+nav{position:sticky;top:0;z-index:40;background:rgba(6,16,29,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px}
+nav a{padding:9px 12px;text-decoration:none;color:var(--muted);font-weight:700}nav a:hover{color:white}
+section{max-width:1120px;margin:auto;padding:72px 20px}
+.section-head{max-width:760px;margin-bottom:30px}.section-head h2{font-size:clamp(2rem,5vw,3.5rem);margin:0 0 10px}.section-head p{color:var(--muted);line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.card h3{margin-top:0}.card p{color:var(--muted);line-height:1.65}
+.timeline{border-left:3px solid var(--accent);padding-left:24px}.timeline-item{position:relative;margin:0 0 28px}.timeline-item:before{content:"";position:absolute;left:-33px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(76,201,240,.15)}
+.memory-chain{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.chain-step{background:#101f33;border:1px solid var(--line);border-radius:18px;padding:18px}.chain-step span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent2);font-weight:800}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.placeholder{aspect-ratio:4/3;border:1px dashed #52708f;border-radius:18px;display:grid;place-items:center;color:#8da6be;background:#0c1727;text-align:center;padding:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}
+input,textarea,select{width:100%;padding:14px;border-radius:12px;border:1px solid #35506d;background:#07111f;color:white;margin:8px 0 16px}
+textarea{min-height:150px;resize:vertical}.hidden{display:none!important}.progress{height:10px;background:#07111f;border-radius:999px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.controls{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}.group{display:flex;gap:10px;flex-wrap:wrap}
+.memory-card{background:#12243a;border-left:4px solid var(--accent2);border-radius:16px;padding:18px;margin:14px 0}
+.search{max-width:520px}.notice{background:#0d3142;border-left:4px solid var(--accent);padding:14px;border-radius:12px;color:#dff7ff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.76);display:grid;place-items:center;padding:20px;z-index:100}.modal-box{max-width:680px;background:#0f1b2d;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+footer{text-align:center;color:var(--muted);padding:35px 20px;border-top:1px solid var(--line)}
+@media(max-width:900px){.hero-inner,.grid,.memory-chain,.gallery{grid-template-columns:1fr 1fr}.hero{min-height:auto}}
+@media(max-width:640px){.hero-inner,.grid,.memory-chain,.gallery{grid-template-columns:1fr}.hero{padding-top:40px}.controls button{width:100%}.group{width:100%}}
+</style>
+</head>
+<body>
+
+<div class="modal" id="welcomeModal">
+  <div class="modal-box">
+    <div class="eyebrow">You are invited</div>
+    <h2>Help Build the Memory Chain</h2>
+    <p>Do you know Les Durrant? Your memory may help preserve a story, unlock a forgotten detail, or connect one part of his life to another.</p>
+    <div class="notice">You may skip any question, remain anonymous, keep your answers private, or stop at any time.</div>
+    <div class="actions">
+      <button class="btn primary" onclick="startInterview()">Share a Memory</button>
+      <button class="btn secondary" onclick="closeWelcome()">Explore the Website</button>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#career">Career</a>
+  <a href="#investigations">Investigations</a>
+  <a href="#media">Media</a>
+  <a href="#timeline">Timeline</a>
+  <a href="#memory-chain">Memory Chain</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#contribute">Contribute</a>
+  <a href="#admin">Admin</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Living biography • Memory Chain Project</div>
+      <h1>Who Is Les?</h1>
+      <p>Les Durrant is a retired radio announcer and sound engineer, a Certified MUFON Field Investigator, a paranormal investigator, a documentary participant, and a guest on more than 50 podcasts.</p>
+      <div class="badges">
+        <span class="badge">Radio Announcer</span>
+        <span class="badge">Sound Engineer</span>
+        <span class="badge">MUFON Field Investigator</span>
+        <span class="badge">Paranormal Investigator</span>
+        <span class="badge">Podcast Guest</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="#contribute">Add Your Memory</a>
+        <a class="btn secondary" href="#about">Read the Biography</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h2>The Purpose</h2>
+      <p>One person's memory can awaken another person's memory. This project preserves stories, facts, voices, images, and personal reflections before they fade.</p>
+      <p>It also helps Les reconnect with details he may have forgotten. Each new contribution becomes another link in a growing Memory Chain.</p>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="section-head">
+    <div class="eyebrow">Biography</div>
+    <h2>About Les Durrant</h2>
+    <p id="bioIntro">Les Durrant is a retired radio professional whose work included radio announcing and sound engineering. His broadcasting background helped shape him into a skilled communicator, interviewer, and storyteller.</p>
+  </div>
+  <div class="grid">
+    <article class="card"><h3>Radio & Sound</h3><p>Years of work in radio and audio gave Les a strong ear for detail, pacing, storytelling, and the power of the human voice.</p></article>
+    <article class="card"><h3>UFO Research</h3><p>As a Certified MUFON Field Investigator, Les has explored witness reports and unexplained aerial phenomena with care and curiosity.</p></article>
+    <article class="card"><h3>Paranormal Work</h3><p>His investigations also extend into paranormal subjects, unusual experiences, and questions that remain unresolved.</p></article>
+  </div>
+</section>
+
+<section id="career">
+  <div class="section-head"><div class="eyebrow">Professional life</div><h2>Radio Career & Sound Engineering</h2><p>This section can grow into a full archive of stations, programs, production work, airchecks, photographs, and stories from Les's broadcasting career.</p></div>
+  <div class="grid">
+    <div class="card"><h3>On the Air</h3><p>Add station names, years, shows, memorable broadcasts, and favorite moments here.</p></div>
+    <div class="card"><h3>Behind the Board</h3><p>Document sound engineering projects, studio work, live events, and technical achievements.</p></div>
+    <div class="card"><h3>Voices & Stories</h3><p>Preserve clips, interviews, jingles, and the stories behind the broadcasts.</p></div>
+  </div>
+</section>
+
+<section id="investigations">
+  <div class="section-head"><div class="eyebrow">Research & field work</div><h2>UFO and Paranormal Investigations</h2><p>A place to document cases, methods, witness interviews, field notes, and lessons learned while protecting private or sensitive information.</p></div>
+  <div class="grid">
+    <div class="card"><h3>MUFON Cases</h3><p>Add public case summaries, investigation methods, and reflections on witness testimony.</p></div>
+    <div class="card"><h3>Paranormal Investigations</h3><p>Record locations, equipment, observations, and the difference between evidence and personal experience.</p></div>
+    <div class="card"><h3>Investigator's Code</h3><p>Respect witnesses, separate memory from confirmed fact, document carefully, and remain open without jumping to conclusions.</p></div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="section-head"><div class="eyebrow">Documentary & podcasts</div><h2>Media Appearances</h2><p>Les was featured in <em>Encounters: The Complete Interviews</em>, Season 1, Episode 3, and has appeared on more than 50 podcasts.</p></div>
+  <div class="grid">
+    <div class="card"><h3>Documentary</h3><p>Add the official description, production details, approved clips, still images, and Les's reflections on the experience.</p></div>
+    <div class="card"><h3>Podcast Archive</h3><p>Create a searchable list of podcast titles, hosts, topics, dates, and links.</p></div>
+    <div class="card"><h3>Speaking Topics</h3><p>Radio, sound engineering, UFO investigations, paranormal research, witness experiences, and personal reflections.</p></div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="section-head"><div class="eyebrow">Life story</div><h2>Interactive Timeline</h2><p>Add dates as they are confirmed. Memories can be attached to each event without treating every recollection as a verified fact.</p></div>
+  <div class="timeline" id="timelineList">
+    <div class="timeline-item"><h3>Radio and Sound Career</h3><p class="muted">Dates and stations to be added.</p></div>
+    <div class="timeline-item"><h3>UFO and Paranormal Investigation</h3><p class="muted">Cases, training, and major milestones to be added.</p></div>
+    <div class="timeline-item"><h3>Documentary Appearance</h3><p class="muted"><em>Encounters: The Complete Interviews</em>, Season 1, Episode 3.</p></div>
+    <div class="timeline-item"><h3>50+ Podcast Appearances</h3><p class="muted">Archive in progress.</p></div>
+  </div>
+</section>
+
+<section id="memory-chain">
+  <div class="section-head"><div class="eyebrow">How it works</div><h2>The Memory Chain</h2><p>A memory can be valuable even when it is incomplete. The project records who remembered it, what triggered it, and how it connects to another story.</p></div>
+  <div class="memory-chain">
+    <div class="chain-step"><span>1</span><h3>A memory appears</h3><p>A person remembers an event, phrase, place, sound, or feeling.</p></div>
+    <div class="chain-step"><span>2</span><h3>It triggers another</h3><p>Les or someone else recalls a related detail.</p></div>
+    <div class="chain-step"><span>3</span><h3>The stories connect</h3><p>Different perspectives form a fuller picture.</p></div>
+    <div class="chain-step"><span>4</span><h3>The chain is preserved</h3><p>The memory is saved with privacy and permission choices.</p></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="section-head"><div class="eyebrow">Archive</div><h2>Photo, Audio & Video Gallery</h2><p>Replace these placeholders with approved material from Les's life and work.</p></div>
+  <div class="gallery">
+    <div class="placeholder">Add radio photographs or station memorabilia</div>
+    <div class="placeholder">Add investigation photographs or equipment</div>
+    <div class="placeholder">Add podcast, documentary, or interview images</div>
+    <div class="placeholder">Add audio clips and airchecks</div>
+    <div class="placeholder">Add video interviews</div>
+    <div class="placeholder">Add family and personal memories</div>
+  </div>
+</section>
+
+<section id="contribute">
+  <div class="section-head"><div class="eyebrow">Your story matters</div><h2>Add a Memory</h2><p>Complete as much or as little as you wish. Your answers stay in this browser unless a central form endpoint is connected.</p></div>
+  <div class="panel">
+    <div id="questionNumber" class="eyebrow"></div>
+    <div class="progress"><span id="progressBar" style="width:0"></span></div>
+    <h3 id="questionText">Press Start to begin.</h3>
+    <p id="questionHelp" class="muted"></p>
+    <input id="shortAnswer" class="hidden" type="text">
+    <textarea id="longAnswer" class="hidden"></textarea>
+    <select id="choiceAnswer" class="hidden"></select>
+    <div class="controls">
+      <div class="group">
+        <button class="btn secondary" onclick="previousQuestion()">Back</button>
+        <button class="btn danger" onclick="saveAndStop()">Save & Stop</button>
+      </div>
+      <div class="group">
+        <button class="btn secondary" onclick="skipQuestion()">Skip</button>
+        <button class="btn primary" id="nextBtn" onclick="saveAndNext()">Start</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stories">
+  <div class="section-head"><div class="eyebrow">Shared memories</div><h2>Approved Contributions</h2><p>Search public memories submitted in this browser.</p></div>
+  <input class="search" id="memorySearch" placeholder="Search memories..." oninput="renderMemories()">
+  <div id="memoryList"></div>
+</section>
+
+<section id="admin">
+  <div class="section-head"><div class="eyebrow">Local administrator tools</div><h2>Review & Export</h2><p>This local admin area lets Les review, search, import, export, and clear responses. A secure online admin login requires a backend service.</p></div>
+  <div class="panel">
+    <div class="actions">
+      <button class="btn success" onclick="exportResponses()">Export Responses</button>
+      <button class="btn secondary" onclick="document.getElementById('importFile').click()">Import Responses</button>
+      <button class="btn secondary" onclick="downloadBiography()">Download Biography</button>
+      <button class="btn danger" onclick="clearAll()">Clear Local Data</button>
+      <input id="importFile" class="hidden" type="file" accept=".json,application/json">
+    </div>
+    <h3>Central form connection</h3>
+    <p class="muted">Paste a Formspree, Basin, Getform, or custom endpoint to collect submissions from different devices.</p>
+    <input id="endpoint" placeholder="https://formspree.io/f/your-form-id">
+    <button class="btn primary" onclick="saveEndpoint()">Save Endpoint</button>
+    <p id="endpointStatus" class="muted"></p>
+  </div>
+</section>
+
+<footer>Who Is Les? — Living Biography and Memory Chain Project</footer>
+
+<script>
+const questions=[
+{q:"What is your name?",key:"name",type:"short",help:"You may write Anonymous."},
+{q:"How do you know Les?",key:"relationship",type:"long"},
+{q:"How long have you known him?",key:"duration",type:"short"},
+{q:"What is your earliest memory of Les?",key:"earliest",type:"long"},
+{q:"What story about Les have you never forgotten?",key:"story",type:"long"},
+{q:"What is the funniest thing you have seen Les do?",key:"funny",type:"long"},
+{q:"Describe Les in three words.",key:"threeWords",type:"short"},
+{q:"What do you admire most about Les?",key:"admire",type:"long"},
+{q:"What do you remember about his radio or sound work?",key:"radio",type:"long"},
+{q:"What do you remember about his UFO or paranormal work?",key:"investigations",type:"long"},
+{q:"Did another person, photograph, sound, or place help trigger this memory?",key:"trigger",type:"long"},
+{q:"Does this memory lead to another memory?",key:"nextMemory",type:"long"},
+{q:"Is there someone else who may remember more?",key:"nextPerson",type:"long"},
+{q:"If someone asked, “Who is Les?” what would you say?",key:"whoIsLes",type:"long"},
+{q:"May Les quote your answers publicly?",key:"permission",type:"choice",options:["Yes, with my name","Yes, but keep me anonymous","No, keep my answers private"]},
+{q:"May Les contact you about this contribution?",key:"contactPermission",type:"choice",options:["Yes","No"]},
+{q:"Email or phone number, only if you chose Yes.",key:"contact",type:"short"},
+{q:"Anything else you would like to add?",key:"other",type:"long"}
+];
+
+let index=-1,response={};
+
+function responses(){return JSON.parse(localStorage.getItem("lesProResponses")||"[]")}
+function setResponses(v){localStorage.setItem("lesProResponses",JSON.stringify(v))}
+function draftSave(){localStorage.setItem("lesProDraft",JSON.stringify({index,response}))}
+function startInterview(){
+ document.getElementById("welcomeModal").classList.add("hidden");
+ document.getElementById("contribute").scrollIntoView();
+ const d=JSON.parse(localStorage.getItem("lesProDraft")||"null");
+ if(d){index=d.index;response=d.response}else{index=0;response={submittedAt:new Date().toISOString()}}
+ renderQuestion()
+}
+function closeWelcome(){document.getElementById("welcomeModal").classList.add("hidden");sessionStorage.setItem("lesWelcomeSeen","1")}
+function renderQuestion(){
+ if(index<0){document.getElementById("nextBtn").textContent="Start";return}
+ if(index>=questions.length){finish();return}
+ const q=questions[index];
+ document.getElementById("questionNumber").textContent=`Question ${index+1} of ${questions.length}`;
+ document.getElementById("progressBar").style.width=`${((index+1)/questions.length)*100}%`;
+ document.getElementById("questionText").textContent=q.q;
+ document.getElementById("questionHelp").textContent=q.help||"";
+ ["shortAnswer","longAnswer","choiceAnswer"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+ if(q.type==="short"){let e=document.getElementById("shortAnswer");e.classList.remove("hidden");e.value=response[q.key]||""}
+ if(q.type==="long"){let e=document.getElementById("longAnswer");e.classList.remove("hidden");e.value=response[q.key]||""}
+ if(q.type==="choice"){let e=document.getElementById("choiceAnswer");e.classList.remove("hidden");e.innerHTML='<option value="">Choose one</option>'+q.options.map(o=>`<option ${response[q.key]===o?"selected":""}>${o}</option>`).join("")}
+ document.getElementById("nextBtn").textContent=index===questions.length-1?"Finish":"Save & Continue"
+}
+function currentValue(){
+ if(index<0)return"";
+ const q=questions[index];
+ return q.type==="short"?document.getElementById("shortAnswer").value.trim():q.type==="long"?document.getElementById("longAnswer").value.trim():document.getElementById("choiceAnswer").value
+}
+function store(){if(index>=0){const v=currentValue();if(v)response[questions[index].key]=v;draftSave()}}
+function saveAndNext(){if(index<0){index=0;response={submittedAt:new Date().toISOString()};renderQuestion();return}store();index++;draftSave();renderQuestion()}
+function skipQuestion(){if(index<0)return;index++;draftSave();renderQuestion()}
+function previousQuestion(){if(index>0){store();index--;draftSave();renderQuestion()}}
+function saveAndStop(){if(index<0)return;store();response.incomplete=true;const a=responses();a.push(response);setResponses(a);localStorage.removeItem("lesProDraft");index=-1;response={};alert("Your partial response was saved.");renderMemories()}
+async function finish(){
+ response.incomplete=false;const a=responses();a.push(response);setResponses(a);
+ const ep=localStorage.getItem("lesProEndpoint")||"";
+ if(ep){try{await fetch(ep,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(response)})}catch(e){}}
+ localStorage.removeItem("lesProDraft");index=-1;response={};alert("Thank you. Your memory has been added.");renderQuestion();renderMemories()
+}
+function publicResponses(){return responses().filter(r=>r.permission&&r.permission!=="No, keep my answers private")}
+function renderMemories(){
+ const term=(document.getElementById("memorySearch").value||"").toLowerCase();
+ const list=document.getElementById("memoryList");
+ const rows=publicResponses().filter(r=>JSON.stringify(r).toLowerCase().includes(term));
+ list.innerHTML=rows.length?rows.map(r=>{
+   const name=r.permission==="Yes, with my name"?(r.name||"Unnamed contributor"):"Anonymous contributor";
+   const keys=["relationship","earliest","story","funny","admire","radio","investigations","trigger","nextMemory","whoIsLes","other"];
+   const body=keys.filter(k=>r[k]).map(k=>`<p><strong>${label(k)}</strong><br>${escapeHtml(r[k])}</p>`).join("");
+   return `<article class="memory-card"><h3>${escapeHtml(name)}</h3><small>${new Date(r.submittedAt).toLocaleDateString()}</small>${body}</article>`
+ }).join(""):"<p class='muted'>No matching public memories are stored in this browser yet.</p>"
+}
+function label(k){const q=questions.find(x=>x.key===k);return q?q.q:k}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function exportResponses(){download("who-is-les-responses.json",JSON.stringify({project:"Who Is Les?",responses:responses()},null,2),"application/json")}
+function downloadBiography(){
+ let text=`WHO IS LES?\n\nLes Durrant is a retired radio announcer and sound engineer, a Certified MUFON Field Investigator, a paranormal investigator, a documentary participant, and a guest on more than 50 podcasts.\n\n`;
+ publicResponses().forEach(r=>{if(r.whoIsLes)text+=`${r.permission==="Yes, with my name"?(r.name||"Contributor"):"Anonymous"}: ${r.whoIsLes}\n\n`});
+ download("who-is-les-biography.txt",text,"text/plain")
+}
+function download(name,content,type){const b=new Blob([content],{type}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+document.getElementById("importFile").addEventListener("change",async e=>{try{const x=JSON.parse(await e.target.files[0].text());const incoming=Array.isArray(x)?x:x.responses;setResponses(responses().concat(incoming));renderMemories();alert("Responses imported.")}catch{alert("Import failed.")}})
+function saveEndpoint(){const v=document.getElementById("endpoint").value.trim();localStorage.setItem("lesProEndpoint",v);document.getElementById("endpointStatus").textContent=v?"Endpoint saved in this browser.":"Endpoint cleared."}
+function clearAll(){if(confirm("Delete all responses and settings from this browser?")){localStorage.removeItem("lesProResponses");localStorage.removeItem("lesProDraft");localStorage.removeItem("lesProEndpoint");renderMemories()}}
+if(sessionStorage.getItem("lesWelcomeSeen"))document.getElementById("welcomeModal").classList.add("hidden");
+document.getElementById("endpoint").value=localStorage.getItem("lesProEndpoint")||"";
+renderMemories();
+</script>
+</body>
+</html>
